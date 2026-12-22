@@ -129,8 +129,12 @@ class AStar:
 
                 # Create the f, g, and h values
                 child.g = current_node.g + 1
-                child.h = abs(child.position[0] - end_node.position[0])
-                + abs(child.position[1] - end_node.position[1])
+                row_distance = abs(child.position[0] - end_node.position[0])
+                column_distance = abs(child.position[1] - end_node.position[1])
+                if allow_diagonal_movement:
+                    child.h = max(row_distance, column_distance)
+                else:
+                    child.h = row_distance + column_distance
                 child.f = child.g + child.h
 
                 # Child is already in the open list
